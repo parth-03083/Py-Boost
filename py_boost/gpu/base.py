@@ -667,3 +667,10 @@ class Ensemble:
         """
         load(self, file)
         return self
+
+    def transform(self, X, batch_size=100_000):
+        return self.predict(X, batch_size)
+
+    def fit_transform(self, X, y, sample_weight=None, eval_sets=None):
+        self.fit(X, y, sample_weight, eval_sets)
+        return self.transform(X)

@@ -16,6 +16,7 @@ from ..sampling.bagging import BaseSampler
 
 class GradientBoosting(Ensemble):
     """Basic Gradient Boosting on depthwise trees"""
+    _estimator_type = "regressor"
 
     def __init__(self, loss,
                  metric=None,
